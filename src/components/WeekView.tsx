@@ -1,12 +1,13 @@
 import type { WeekSchedule, WorkoutLog } from '../types';
 import { dayNames } from '../hooks/useSchedule';
-import { workouts } from '../data/workouts';
+import { workouts, workoutEmoji } from '../data/workouts';
 
 const colors: Record<string, string> = {
-  'upper-body': '#000080',
-  'leg-day': '#008000',
-  'long-run': '#cc6600',
-  'interval-run': '#cc0000',
+  'push': 'bg-blue-600',
+  'pull': 'bg-indigo-600',
+  'legs': 'bg-green-600',
+  'cardio-long': 'bg-orange-500',
+  'cardio-hiit': 'bg-red-600',
 };
 
 interface WeekViewProps {
@@ -36,16 +37,26 @@ export function WeekView({
   };
 
   return (
-    <div className="win95-sunken p-2">
+    <div className="card p-6">
       {/* Navigation */}
-      <div className="flex items-center justify-between mb-2">
-        <button onClick={onPrevWeek} className="win95-button !p-1 !min-w-0 text-xs">&lt;</button>
-        <span className="text-xs font-bold">{formatWeekRange()}</span>
-        <button onClick={onNextWeek} className="win95-button !p-1 !min-w-0 text-xs">&gt;</button>
+      <div className="flex items-center justify-between mb-6">
+        <button
+          onClick={onPrevWeek}
+          className="btn-secondary px-4 py-2 text-sm"
+        >
+          ← Previous
+        </button>
+        <span className="text-base font-semibold text-slate-700">{formatWeekRange()}</span>
+        <button
+          onClick={onNextWeek}
+          className="btn-secondary px-4 py-2 text-sm"
+        >
+          Next →
+        </button>
       </div>
 
       {/* Week Grid */}
-      <div className="grid grid-cols-7 gap-1">
+      <div className="grid grid-cols-7 gap-3">
         {schedule.days.map((day, i) => {
           const log = logs.find((l) => l.date === day.date);
           const isToday = day.date === today;
@@ -57,29 +68,34 @@ export function WeekView({
               key={day.date}
               onClick={() => !day.isRestDay && onSelectDay(day.date)}
               disabled={day.isRestDay}
-              className={`p-1 text-center ${!day.isRestDay && 'cursor-pointer'} ${isSelected && 'outline outline-2 outline-black'}`}
+              className={`
+                p-3 text-center rounded-lg transition-all
+                ${!day.isRestDay ? 'hover:shadow-md cursor-pointer' : 'opacity-50'}
+                ${isSelected ? 'ring-2 ring-blue-500 shadow-lg' : 'border border-slate-200'}
+                ${isToday ? 'bg-blue-50' : 'bg-white'}
+              `}
             >
-              <div className={`text-[10px] ${isToday ? 'text-[#cc0000] font-bold' : 'text-[#808080]'}`}>
+              <div className={`text-xs font-medium mb-1 ${isToday ? 'text-blue-600' : 'text-slate-500'}`}>
                 {dayNames[i]}
               </div>
-              <div className={`text-xs ${isToday ? 'font-bold' : ''}`}>
+              <div className={`text-lg font-semibold mb-2 ${isToday ? 'text-blue-600' : 'text-slate-700'}`}>
                 {new Date(day.date).getDate()}
               </div>
               {day.isRestDay ? (
-                <div className="h-8 flex items-center justify-center text-[9px] text-[#808080]">
-                  REST
+                <div className="h-12 flex items-center justify-center">
+                  <span className="text-xs text-slate-400 font-medium">Rest</span>
                 </div>
               ) : (
-                <div
-                  className="h-8 flex items-center justify-center text-white text-[8px] font-bold relative"
-                  style={{ background: colors[day.workoutType] }}
-                >
-                  {workout?.name.split(' ')[0]}
-                  {log?.completed && (
-                    <span className="absolute -top-1 -right-1 w-3 h-3 bg-[#00ff00] text-black text-[8px] flex items-center justify-center">
-                      ✓
-                    </span>
-                  )}
+                <div className="space-y-1">
+                  <div className={`h-12 flex flex-col items-center justify-center text-white rounded-md ${colors[day.workoutType]} relative`}>
+                    <span className="text-xl">{workoutEmoji[day.workoutType]}</span>
+                    <span className="text-[10px] font-medium">{workout?.name}</span>
+                    {log?.completed && (
+                      <span className="absolute -top-2 -right-2 w-6 h-6 bg-green-500 text-white text-xs flex items-center justify-center rounded-full shadow-md">
+                        ✓
+                      </span>
+                    )}
+                  </div>
                 </div>
               )}
             </button>

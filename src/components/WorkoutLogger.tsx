@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react';
 import type { WorkoutLog, Duration, ExerciseLog, WorkoutType } from '../types';
-import { workouts } from '../data/workouts';
+import { workouts, workoutEmoji } from '../data/workouts';
 import { DurationToggle } from './DurationToggle';
 import { ExerciseRow } from './ExerciseRow';
 
 const colors: Record<WorkoutType, string> = {
-  'upper-body': '#000080',
-  'leg-day': '#008000',
-  'long-run': '#cc6600',
-  'interval-run': '#cc0000',
+  'push': 'bg-blue-600',
+  'pull': 'bg-indigo-600',
+  'legs': 'bg-green-600',
+  'cardio-long': 'bg-orange-500',
+  'cardio-hiit': 'bg-red-600',
 };
 
 interface WorkoutLoggerProps {
@@ -66,19 +67,32 @@ export function WorkoutLogger({
   const dateObj = new Date(date + 'T00:00:00');
 
   return (
-    <div className="win95-raised">
-      <div className="win95-titlebar text-xs" style={{ background: colors[workoutType] }}>
-        <span>{workout.name} - {dateObj.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</span>
-        <button onClick={onClose} className="ml-auto win95-button !min-w-0 !p-0 w-4 h-4 text-[10px]">x</button>
+    <div className="card overflow-hidden">
+      <div className={`${colors[workoutType]} text-white px-6 py-4 flex items-center justify-between`}>
+        <div className="flex items-center gap-3">
+          <span className="text-2xl">{workoutEmoji[workoutType]}</span>
+          <div>
+            <h2 className="text-lg font-semibold">{workout.name}</h2>
+            <p className="text-sm opacity-90">
+              {dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}
+            </p>
+          </div>
+        </div>
+        <button
+          onClick={onClose}
+          className="text-white hover:bg-white hover:bg-opacity-20 rounded-full w-8 h-8 flex items-center justify-center transition-all"
+        >
+          ✕
+        </button>
       </div>
 
-      <div className="bg-[#c0c0c0] p-2 space-y-2">
+      <div className="p-6 space-y-6">
         <div className="flex items-center justify-between">
-          <span className="text-[10px]">Duration:</span>
+          <span className="text-sm font-medium text-slate-700">Workout Duration:</span>
           <DurationToggle duration={log.duration} onChange={handleDurationChange} />
         </div>
 
-        <div className="win95-sunken p-2 space-y-2 max-h-64 overflow-y-auto">
+        <div className="space-y-4 max-h-96 overflow-y-auto pr-2">
           {workout.exercises.map((exercise) => {
             const exerciseLog = log.exercises.find((e) => e.exerciseId === exercise.id);
             if (!exerciseLog) return null;
@@ -93,12 +107,14 @@ export function WorkoutLogger({
           })}
         </div>
 
-        <button onClick={handleComplete} className="win95-button arnold-button w-full py-1 text-xs">
-          COMPLETE
+        <button onClick={handleComplete} className="btn-success w-full py-3 text-base font-semibold">
+          Complete Workout
         </button>
 
         {log.completed && (
-          <div className="text-center text-[10px] text-[#008000] font-bold">Done!</div>
+          <div className="text-center text-sm text-green-600 font-medium">
+            ✓ Workout completed!
+          </div>
         )}
       </div>
     </div>

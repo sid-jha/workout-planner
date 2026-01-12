@@ -1,12 +1,5 @@
-import type { WorkoutLog, WorkoutType } from '../types';
-import { workouts } from '../data/workouts';
-
-const colors: Record<WorkoutType, string> = {
-  'upper-body': '#000080',
-  'leg-day': '#008000',
-  'long-run': '#cc6600',
-  'interval-run': '#cc0000',
-};
+import type { WorkoutLog } from '../types';
+import { workouts, workoutEmoji } from '../data/workouts';
 
 interface HistoryProps {
   logs: WorkoutLog[];
@@ -20,28 +13,28 @@ export function History({ logs }: HistoryProps) {
 
   if (completedLogs.length === 0) {
     return (
-      <div className="win95-sunken p-2 text-center text-[10px] text-[#808080]">
-        No completed workouts yet
+      <div className="card p-6 text-center">
+        <p className="text-slate-400 text-sm">No completed workouts yet</p>
       </div>
     );
   }
 
   return (
-    <div className="win95-sunken p-2">
-      <div className="text-[10px] font-bold mb-1">Recent</div>
-      <div className="space-y-1">
+    <div className="card p-6">
+      <h3 className="text-lg font-semibold text-slate-800 mb-4">Recent Workouts</h3>
+      <div className="space-y-3">
         {completedLogs.map((log) => {
           const workout = workouts[log.workoutType];
           const dateObj = new Date(log.date + 'T00:00:00');
 
           return (
-            <div key={log.id} className="flex items-center gap-2 text-[10px]">
-              <span className="w-2 h-2" style={{ background: colors[log.workoutType] }} />
-              <span className="flex-1">{workout.name}</span>
-              <span className="text-[#808080]">
+            <div key={log.id} className="flex items-center gap-3 p-3 bg-slate-50 rounded-lg border border-slate-200">
+              <span className="text-xl">{workoutEmoji[log.workoutType]}</span>
+              <span className="flex-1 font-medium text-slate-800">{workout.name}</span>
+              <span className="text-sm text-slate-500">
                 {dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
               </span>
-              <span className="text-[#808080]">{log.duration}m</span>
+              <span className="text-sm text-slate-500 font-medium">{log.duration}min</span>
             </div>
           );
         })}

@@ -15,12 +15,12 @@ export function ExerciseRow({ exercise, exerciseLog, onChange }: ExerciseRowProp
   };
 
   return (
-    <div className="bg-[#c0c0c0] p-1">
-      <div className="text-[10px] font-bold mb-1">{exercise.name}</div>
-      <div className="flex flex-wrap gap-1">
+    <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
+      <div className="text-sm font-semibold text-slate-800 mb-3">{exercise.name}</div>
+      <div className="flex flex-wrap gap-3">
         {exerciseLog.sets.map((set, i) => (
-          <div key={i} className="flex items-center gap-1 text-[10px]">
-            <span className="text-[#808080]">{i + 1}:</span>
+          <div key={i} className="flex items-center gap-2 text-sm">
+            <span className="text-slate-500 font-medium min-w-[1.5rem]">Set {i + 1}:</span>
             {exercise.trackingType === 'weight-reps' && (
               <>
                 <input
@@ -28,15 +28,15 @@ export function ExerciseRow({ exercise, exerciseLog, onChange }: ExerciseRowProp
                   placeholder="kg"
                   value={set.weight ?? ''}
                   onChange={(e) => handleSetChange(i, 'weight', e.target.value)}
-                  className="win95-input w-10 text-[10px] p-0.5"
+                  className="input w-16 text-sm"
                 />
-                <span>x</span>
+                <span className="text-slate-400">×</span>
                 <input
                   type="number"
                   placeholder="reps"
                   value={set.reps ?? ''}
                   onChange={(e) => handleSetChange(i, 'reps', e.target.value)}
-                  className="win95-input w-8 text-[10px] p-0.5"
+                  className="input w-14 text-sm"
                 />
               </>
             )}
@@ -48,17 +48,17 @@ export function ExerciseRow({ exercise, exerciseLog, onChange }: ExerciseRowProp
                   placeholder="km"
                   value={set.distance ?? ''}
                   onChange={(e) => handleSetChange(i, 'distance', e.target.value)}
-                  className="win95-input w-12 text-[10px] p-0.5"
+                  className="input w-20 text-sm"
                 />
-                <span>km</span>
+                <span className="text-slate-500">km</span>
                 <input
                   type="number"
                   placeholder="min"
                   value={set.time ? Math.round(set.time / 60) : ''}
                   onChange={(e) => handleSetChange(i, 'time', e.target.value ? String(parseFloat(e.target.value) * 60) : '')}
-                  className="win95-input w-10 text-[10px] p-0.5"
+                  className="input w-16 text-sm"
                 />
-                <span>min</span>
+                <span className="text-slate-500">min</span>
               </>
             )}
             {exercise.trackingType === 'time' && (
@@ -68,9 +68,9 @@ export function ExerciseRow({ exercise, exerciseLog, onChange }: ExerciseRowProp
                   placeholder="min"
                   value={set.time ? Math.round(set.time / 60) : ''}
                   onChange={(e) => handleSetChange(i, 'time', e.target.value ? String(parseFloat(e.target.value) * 60) : '')}
-                  className="win95-input w-12 text-[10px] p-0.5"
+                  className="input w-20 text-sm"
                 />
-                <span>min</span>
+                <span className="text-slate-500">min</span>
               </>
             )}
           </div>

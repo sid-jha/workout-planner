@@ -7,18 +7,30 @@ interface DurationToggleProps {
 
 export function DurationToggle({ duration, onChange }: DurationToggleProps) {
   return (
-    <div className="flex gap-1">
+    <div className="inline-flex bg-slate-100 rounded-lg p-1 gap-1">
       <button
         onClick={() => onChange(35)}
-        className={`win95-button !p-1 !min-w-0 text-[10px] ${duration === 35 ? 'arnold-button' : ''}`}
+        className={`
+          px-4 py-1.5 rounded-md text-sm font-medium transition-all
+          ${duration === 35
+            ? 'bg-white text-slate-900 shadow-sm'
+            : 'text-slate-600 hover:text-slate-900'
+          }
+        `}
       >
-        35m
+        35 min
       </button>
       <button
         onClick={() => onChange(45)}
-        className={`win95-button !p-1 !min-w-0 text-[10px] ${duration === 45 ? 'arnold-button' : ''}`}
+        className={`
+          px-4 py-1.5 rounded-md text-sm font-medium transition-all
+          ${duration === 45
+            ? 'bg-white text-slate-900 shadow-sm'
+            : 'text-slate-600 hover:text-slate-900'
+          }
+        `}
       >
-        45m
+        45 min
       </button>
     </div>
   );

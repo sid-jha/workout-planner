@@ -1,6 +1,8 @@
 import type { Exercise, Workout, WorkoutType } from '../types';
 
-export const upperBodyExercises: Exercise[] = [
+// Push Day: Chest, Shoulders, Triceps
+// Focus on pressing movements and shoulder work
+export const pushExercises: Exercise[] = [
   {
     id: 'db-bench-press',
     name: 'Dumbbell Bench Press',
@@ -8,29 +10,72 @@ export const upperBodyExercises: Exercise[] = [
     trackingType: 'weight-reps',
   },
   {
-    id: 'db-shoulder-press',
-    name: 'Dumbbell Shoulder Press',
+    id: 'overhead-press',
+    name: 'Overhead Dumbbell Press',
     sets: { duration45: 4, duration35: 3 },
     trackingType: 'weight-reps',
   },
   {
-    id: 'cable-tricep-pulldown',
-    name: 'Cable Tricep Extension Pulldown',
+    id: 'incline-db-press',
+    name: 'Incline Dumbbell Press',
     sets: { duration45: 4, duration35: 3 },
     trackingType: 'weight-reps',
   },
   {
-    id: 'crunches',
-    name: 'Crunches',
-    sets: { duration45: 4, duration35: 3 },
+    id: 'lateral-raises',
+    name: 'Lateral Raises',
+    sets: { duration45: 3, duration35: 3 },
+    trackingType: 'weight-reps',
+  },
+  {
+    id: 'tricep-dips',
+    name: 'Tricep Dips',
+    sets: { duration45: 3, duration35: 3 },
     trackingType: 'weight-reps',
   },
 ];
 
-export const legDayExercises: Exercise[] = [
+// Pull Day: Back, Biceps, Rear Delts
+// Focus on pulling movements and back development
+export const pullExercises: Exercise[] = [
+  {
+    id: 'pull-ups',
+    name: 'Pull-ups / Lat Pulldown',
+    sets: { duration45: 4, duration35: 3 },
+    trackingType: 'weight-reps',
+  },
+  {
+    id: 'db-rows',
+    name: 'Dumbbell Rows',
+    sets: { duration45: 4, duration35: 3 },
+    trackingType: 'weight-reps',
+  },
+  {
+    id: 'face-pulls',
+    name: 'Face Pulls',
+    sets: { duration45: 4, duration35: 3 },
+    trackingType: 'weight-reps',
+  },
+  {
+    id: 'bicep-curls',
+    name: 'Bicep Curls',
+    sets: { duration45: 3, duration35: 3 },
+    trackingType: 'weight-reps',
+  },
+];
+
+// Legs: Full Lower Body + Core
+// Compound movements for legs plus core work
+export const legExercises: Exercise[] = [
   {
     id: 'leg-press',
-    name: 'Leg Press',
+    name: 'Leg Press / Squats',
+    sets: { duration45: 4, duration35: 3 },
+    trackingType: 'weight-reps',
+  },
+  {
+    id: 'rdl',
+    name: 'Romanian Deadlift',
     sets: { duration45: 4, duration35: 3 },
     trackingType: 'weight-reps',
   },
@@ -43,62 +88,77 @@ export const legDayExercises: Exercise[] = [
   {
     id: 'calf-raise',
     name: 'Calf Raise',
-    sets: { duration45: 4, duration35: 3 },
+    sets: { duration45: 3, duration35: 3 },
+    trackingType: 'weight-reps',
+  },
+  {
+    id: 'core-work',
+    name: 'Planks / Hanging Knee Raises',
+    sets: { duration45: 3, duration35: 3 },
     trackingType: 'weight-reps',
   },
 ];
 
-export const longRunExercises: Exercise[] = [
+// Zone 2 Cardio: Long steady-state endurance
+export const cardioLongExercises: Exercise[] = [
   {
-    id: 'long-run',
-    name: 'Long Run',
+    id: 'zone2-cardio',
+    name: 'Zone 2 Cardio (60-70% Max HR)',
     sets: { duration45: 1, duration35: 1 },
     trackingType: 'distance',
   },
 ];
 
-export const intervalRunExercises: Exercise[] = [
+// HIIT: High-intensity interval training
+export const cardioHiitExercises: Exercise[] = [
   {
-    id: 'interval-run',
-    name: 'Interval Run',
+    id: 'hiit',
+    name: 'HIIT Training',
     sets: { duration45: 1, duration35: 1 },
     trackingType: 'time',
   },
 ];
 
 export const workouts: Record<WorkoutType, Workout> = {
-  'upper-body': {
-    type: 'upper-body',
-    name: 'Upper Body',
-    exercises: upperBodyExercises,
+  'push': {
+    type: 'push',
+    name: 'Push Day',
+    exercises: pushExercises,
   },
-  'leg-day': {
-    type: 'leg-day',
+  'pull': {
+    type: 'pull',
+    name: 'Pull Day',
+    exercises: pullExercises,
+  },
+  'legs': {
+    type: 'legs',
     name: 'Leg Day',
-    exercises: legDayExercises,
+    exercises: legExercises,
   },
-  'long-run': {
-    type: 'long-run',
-    name: 'Long Run',
-    exercises: longRunExercises,
+  'cardio-long': {
+    type: 'cardio-long',
+    name: 'Zone 2 Cardio',
+    exercises: cardioLongExercises,
   },
-  'interval-run': {
-    type: 'interval-run',
-    name: 'Interval Run',
-    exercises: intervalRunExercises,
+  'cardio-hiit': {
+    type: 'cardio-hiit',
+    name: 'HIIT',
+    exercises: cardioHiitExercises,
   },
 };
 
 export const workoutColors: Record<WorkoutType, string> = {
-  'upper-body': 'bg-blue-500',
-  'leg-day': 'bg-green-500',
-  'long-run': 'bg-orange-500',
-  'interval-run': 'bg-red-500',
+  'push': 'bg-blue-600',
+  'pull': 'bg-indigo-600',
+  'legs': 'bg-green-600',
+  'cardio-long': 'bg-orange-500',
+  'cardio-hiit': 'bg-red-600',
 };
 
 export const workoutEmoji: Record<WorkoutType, string> = {
-  'upper-body': '',
-  'leg-day': '',
-  'long-run': '',
-  'interval-run': '',
+  'push': '💪',
+  'pull': '🔙',
+  'legs': '🦵',
+  'cardio-long': '🏃',
+  'cardio-hiit': '⚡',
 };

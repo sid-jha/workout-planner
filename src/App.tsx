@@ -60,19 +60,24 @@ function App() {
   const completedCount = logs.filter(l => l.completed).length;
 
   return (
-    <div className="min-h-screen p-2 sm:p-4" style={{ background: '#008080' }}>
-      <div className="max-w-2xl mx-auto win95-raised">
-        {/* Title Bar */}
-        <div className="win95-titlebar px-2">
-          <span className="text-xs sm:text-sm">TOTAL BODY WORKOUT.exe</span>
-          <div className="ml-auto flex gap-0.5">
-            <button className="win95-button !min-w-0 !p-0 w-4 h-4 text-[10px]">_</button>
-            <button className="win95-button !min-w-0 !p-0 w-4 h-4 text-[10px]">x</button>
+    <div className="min-h-screen p-4 sm:p-6">
+      <div className="max-w-4xl mx-auto space-y-6">
+        {/* Header */}
+        <div className="text-center space-y-2">
+          <h1 className="text-3xl sm:text-4xl font-bold text-slate-800">
+            Workout Planner
+          </h1>
+          <p className="text-slate-600">
+            Huberman-Optimized Training Protocol
+          </p>
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-sm border border-slate-200">
+            <span className="text-sm font-medium text-slate-700">Completed:</span>
+            <span className="text-sm font-bold text-green-600">{completedCount}</span>
           </div>
         </div>
 
         {/* Content */}
-        <div className="bg-[#c0c0c0] p-3 space-y-3">
+        <div className="space-y-6">
           <WeekView
             schedule={schedule}
             logs={logs}
@@ -93,12 +98,6 @@ function App() {
           )}
 
           <History logs={logs} />
-        </div>
-
-        {/* Status Bar */}
-        <div className="bg-[#c0c0c0] border-t border-[#808080] px-2 py-1 text-[10px] flex gap-1">
-          <div className="win95-sunken px-2 flex-1">Ready</div>
-          <div className="win95-sunken px-2">Completed: {completedCount}</div>
         </div>
       </div>
     </div>

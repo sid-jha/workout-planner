@@ -1,4 +1,4 @@
-export type WorkoutType = 'upper-body' | 'leg-day' | 'long-run' | 'interval-run';
+export type WorkoutType = 'push' | 'pull' | 'legs' | 'cardio-long' | 'cardio-hiit';
 export type Duration = 45 | 35;
 export type TrackingType = 'weight-reps' | 'time' | 'distance';
 

@@ -4,18 +4,19 @@ import type { ScheduledWorkout, WeekSchedule, WorkoutType } from '../types';
 /**
  * Schedule based on Huberman Lab's Foundational Fitness Protocol:
  * - Zone 2 cardio to start week (Sunday)
- * - Leg day needs 48+ hours before HIIT (legs used indirectly)
- * - Upper body can be trained twice per week with 3-4 days between
- * - HIIT (intervals) comes after leg recovery
+ * - Push/Pull split for upper body (better recovery, hit muscles 2x/week)
+ * - Legs once per week with compound movements
+ * - HIIT after proper recovery
+ * - 48+ hours between leg day and HIIT
  *
- * Final schedule (5 days):
- * - Sunday: Long Run (Zone 2 endurance)
+ * Final schedule (5 workout days):
+ * - Sunday: Zone 2 Cardio (long, steady-state)
  * - Monday: Rest
- * - Tuesday: Upper Body
- * - Wednesday: Leg Day
+ * - Tuesday: Push Day (Chest, Shoulders, Triceps)
+ * - Wednesday: Leg Day (Quads, Hamstrings, Calves, Core)
  * - Thursday: Rest
- * - Friday: Interval Run (HIIT)
- * - Saturday: Upper Body
+ * - Friday: HIIT (High-intensity intervals)
+ * - Saturday: Pull Day (Back, Biceps, Rear Delts)
  */
 
 function getWeekStart(date: Date): Date {
@@ -37,15 +38,15 @@ function addDays(date: Date, days: number): Date {
 }
 
 export function generateWeekSchedule(weekStart: Date): WeekSchedule {
-  // Huberman-inspired schedule
+  // Huberman-optimized Push/Pull/Legs schedule
   const scheduleMap: Record<number, WorkoutType | null> = {
-    0: 'long-run',      // Sunday - Zone 2 cardio to start week
-    1: null,            // Monday - Rest (recovery from cardio)
-    2: 'upper-body',    // Tuesday - Upper body strength
-    3: 'leg-day',       // Wednesday - Leg day
-    4: null,            // Thursday - Rest (48hr before HIIT)
-    5: 'interval-run',  // Friday - HIIT (legs recovered)
-    6: 'upper-body',    // Saturday - Upper body (4 days after Tuesday)
+    0: 'cardio-long',   // Sunday - Zone 2 cardio to start week
+    1: null,            // Monday - Rest (recovery)
+    2: 'push',          // Tuesday - Push day (chest, shoulders, triceps)
+    3: 'legs',          // Wednesday - Leg day (full lower body + core)
+    4: null,            // Thursday - Rest (48hr recovery before HIIT)
+    5: 'cardio-hiit',   // Friday - HIIT (legs recovered)
+    6: 'pull',          // Saturday - Pull day (back, biceps)
   };
 
   const days: ScheduledWorkout[] = [];
@@ -57,7 +58,7 @@ export function generateWeekSchedule(weekStart: Date): WeekSchedule {
     days.push({
       date: formatDate(date),
       dayOfWeek: i,
-      workoutType: workoutType || 'upper-body',
+      workoutType: workoutType || 'push',
       isRestDay: workoutType === null,
     });
   }
