@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'MS Sans Serif';
+  src: local('MS Sans Serif'), local('Segoe UI'), local('Tahoma');
+}
+
+:root {
+  --win95-gray: #c0c0c0;
+  --win95-dark: #808080;
+  --win95-darker: #404040;
+  --win95-light: #dfdfdf;
+  --win95-white: #ffffff;
+  --win95-blue: #000080;
+  --win95-title-start: #000080;
+  --win95-title-end: #1084d0;
+  --arnold-red: #cc0000;
+  --arnold-gold: #ffd700;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #008080;
+  font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, sans-serif;
+  cursor: default;
+}
+
+/* Windows 95 raised panel */
+.win95-raised {
+  background: var(--win95-gray);
+  border: 2px solid;
+  border-color: var(--win95-white) var(--win95-darker) var(--win95-darker) var(--win95-white);
+  box-shadow: inset 1px 1px 0 var(--win95-light), inset -1px -1px 0 var(--win95-dark);
+}
+
+/* Windows 95 sunken panel */
+.win95-sunken {
+  background: var(--win95-white);
+  border: 2px solid;
+  border-color: var(--win95-darker) var(--win95-white) var(--win95-white) var(--win95-darker);
+  box-shadow: inset 1px 1px 0 var(--win95-dark), inset -1px -1px 0 var(--win95-light);
+}
+
+/* Windows 95 button */
+.win95-button {
+  background: var(--win95-gray);
+  border: 2px solid;
+  border-color: var(--win95-white) var(--win95-darker) var(--win95-darker) var(--win95-white);
+  box-shadow: inset 1px 1px 0 var(--win95-light), inset -1px -1px 0 var(--win95-dark);
+  padding: 4px 12px;
+  font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  min-width: 75px;
+}
+
+.win95-button:active {
+  border-color: var(--win95-darker) var(--win95-white) var(--win95-white) var(--win95-darker);
+  box-shadow: inset 1px 1px 0 var(--win95-dark), inset -1px -1px 0 var(--win95-light);
+  padding: 5px 11px 3px 13px;
+}
+
+/* Windows 95 title bar */
+.win95-titlebar {
+  background: linear-gradient(90deg, var(--win95-title-start), var(--win95-title-end));
+  color: white;
+  font-weight: bold;
+  padding: 3px 4px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Windows 95 input */
+.win95-input {
+  background: var(--win95-white);
+  border: 2px solid;
+  border-color: var(--win95-darker) var(--win95-white) var(--win95-white) var(--win95-darker);
+  box-shadow: inset 1px 1px 0 var(--win95-dark);
+  padding: 2px 4px;
+  font-family: 'MS Sans Serif', 'Segoe UI', Tahoma, sans-serif;
+  font-size: 12px;
+}
+
+.win95-input:focus {
+  outline: none;
+}
+
+/* Arnold red accent button */
+.arnold-button {
+  background: var(--arnold-red);
+  color: white;
+  border: 2px solid;
+  border-color: #ff4444 #660000 #660000 #ff4444;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.arnold-button:active {
+  border-color: #660000 #ff4444 #ff4444 #660000;
+}
